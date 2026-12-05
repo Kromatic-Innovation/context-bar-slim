@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci-required:
+    name: CI Required
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manifests are valid JSON
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "invalid JSON: $f"; exit 1; }
+          done
+      - name: Marketplace lists the plugin
+        run: |
+          python3 - <<'PY'
+          import json
+          p = json.load(open('.claude-plugin/plugin.json'))
+          m = json.load(open('.claude-plugin/marketplace.json'))
+          names = [x['name'] for x in m['plugins']]
+          assert p['name'] in names, f"{p['name']} not listed in marketplace.json: {names}"
+          PY
+      - name: Upstream MIT notice is kept
+        run: |
+          grep -q 'Copyright (c) 2026 Hamza Zafar' LICENSE
+          grep -q 'Permission is hereby granted, free of charge' LICENSE
