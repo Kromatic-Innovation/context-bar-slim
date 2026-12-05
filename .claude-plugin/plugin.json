@@ -1,0 +1,10 @@
+{
+  "name": "context-bar-slim",
+  "version": "0.2.0",
+  "description": "One-line context window bar above the prompt; hover a segment for its share. Fork of Hamza Zafar's context-bar.",
+  "author": { "name": "Kromatic Innovation", "url": "https://github.com/Kromatic-Innovation" },
+  "homepage": "https://github.com/Kromatic-Innovation/context-bar-slim",
+  "repository": "https://github.com/Kromatic-Innovation/context-bar-slim",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

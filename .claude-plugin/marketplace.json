@@ -1,0 +1,5 @@
+{
+  "name": "context-bar-slim",
+  "owner": { "name": "Kromatic Innovation", "url": "https://github.com/Kromatic-Innovation" },
+  "plugins": [{ "name": "context-bar-slim", "source": "./" }]
+}
